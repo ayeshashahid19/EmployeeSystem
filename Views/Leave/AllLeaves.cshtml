@@ -1,0 +1,22 @@
+﻿@model IEnumerable<LeaveModel>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Type</th>
+        <th>Status</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.LeaveType</td>
+            <td>
+                <span class="badge
+    @(item.Status == "Pending" ? "bg-warning" :
+                      item.Status == "Approved" ? "bg-success" : "bg-danger")">
+                @item.Status
+            </span>
+        </td>
+    </tr>
+        }
+</table>
